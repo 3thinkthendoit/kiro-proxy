@@ -1,0 +1,191 @@
+{
+  "name": "kiro-api-proxy",
+  "displayName": "Kiro API Proxy",
+  "description": "Route Kiro AI calls to your own API endpoint (Anthropic/OpenAI/Gemini compatible)",
+  "version": "1.0.8",
+  "publisher": "kiro-proxy",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.94.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onLanguage:javascript",
+    "onLanguage:typescript",
+    "onLanguage:javascriptreact",
+    "onLanguage:typescriptreact",
+    "onLanguage:python",
+    "onLanguage:json",
+    "onLanguage:jsonc",
+    "onLanguage:markdown",
+    "onLanguage:plaintext",
+    "onView:kiroApiProxy.authSidebar",
+    "*"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "kiroApiProxy.openDebugLog",
+        "title": "Open Debug Log",
+        "category": "Kiro API Proxy"
+      },
+      {
+        "command": "kiroApiProxy.clearDebugLog",
+        "title": "Clear Debug Log",
+        "category": "Kiro API Proxy"
+      },
+      {
+        "command": "kiroApiProxy.focusAuthSidebar",
+        "title": "Kiro API Proxy — Model Config",
+        "category": "Kiro API Proxy",
+        "icon": "$(shield)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "kiroApiProxy",
+          "title": "Kiro API Proxy",
+          "icon": "$(gear)"
+        }
+      ]
+    },
+    "views": {
+      "kiro": [
+        {
+          "type": "webview",
+          "id": "kiroApiProxy.authSidebar",
+          "name": "模型配置"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Kiro API Proxy",
+      "properties": {
+        "kiroApiProxy.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable API proxy"
+        },
+        "kiroApiProxy.apiType": {
+          "type": "string",
+          "default": "anthropic",
+          "enum": [
+            "anthropic",
+            "openai",
+            "gemini",
+            "custom"
+          ],
+          "description": "Upstream API provider type"
+        },
+        "kiroApiProxy.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Your API key for the upstream provider"
+        },
+        "kiroApiProxy.apiBaseUrl": {
+          "type": "string",
+          "default": "",
+          "description": "Custom API base URL. Leave empty for official endpoints."
+        },
+        "kiroApiProxy.profiles": {
+          "type": "array",
+          "default": [],
+          "description": "Saved API configuration profiles"
+        },
+        "kiroApiProxy.activeProfileId": {
+          "type": "string",
+          "default": "",
+          "description": "ID of the currently active API profile"
+        },
+        "kiroApiProxy.modelMapping": {
+          "type": "object",
+          "default": {},
+          "description": "Map Kiro internal model IDs to upstream model IDs. e.g. {\"CLAUDE_SONNET_4\": \"claude-sonnet-4-20250514\"}"
+        },
+        "kiroApiProxy.modelMappings": {
+          "type": "array",
+          "default": [],
+          "description": "Advanced model mapping with owner info. Managed via sidebar UI."
+        },
+        "kiroApiProxy.defaultModel": {
+          "type": "string",
+          "default": "claude-sonnet-4-20250514",
+          "description": "Default upstream model when no mapping exists"
+        },
+        "kiroApiProxy.maxTokens": {
+          "type": "number",
+          "default": 16384,
+          "description": "Maximum output tokens per request"
+        },
+        "kiroApiProxy.thinking": {
+          "type": "string",
+          "default": "auto",
+          "enum": [
+            "auto",
+            "enabled",
+            "disabled"
+          ],
+          "description": "Extended thinking mode (Anthropic only)"
+        },
+        "kiroApiProxy.thinkingBudget": {
+          "type": "number",
+          "default": 8192,
+          "description": "Thinking budget tokens when thinking is enabled"
+        },
+        "kiroApiProxy.debug": {
+          "type": "boolean",
+          "default": false,
+          "description": "Log every request for troubleshooting. API keys are redacted."
+        },
+        "kiroApiProxy.port": {
+          "type": "number",
+          "default": 19800,
+          "description": "Local proxy port for KRS (AI calls)"
+        },
+        "kiroApiProxy.cpsPort": {
+          "type": "number",
+          "default": 19801,
+          "description": "Local proxy port for CPS (control plane)"
+        },
+        "kiroApiProxy.usage": {
+          "type": "object",
+          "default": {},
+          "description": "Usage/plan display configuration"
+        },
+        "kiroApiProxy.usageResponse": {
+          "type": "object",
+          "default": {},
+          "description": "Override usage response entirely"
+        },
+        "codewhisperer.config.cpsEndpoints": {
+          "type": "array",
+          "default": [],
+          "description": "Internal: managed by Kiro API Proxy. Do not edit."
+        },
+        "codewhisperer.config.krsEndpoints": {
+          "type": "array",
+          "default": [],
+          "description": "Internal: managed by Kiro API Proxy. Do not edit."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./tsconfig.json",
+    "watch": "tsc -watch -p ./tsconfig.json",
+    "bundle": "node esbuild.js",
+    "package": "node esbuild.js && npx @vscode/vsce package --allow-star-activation --skip-license --allow-missing-repository"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.94.0",
+    "@vscode/vsce": "^3.9.2",
+    "esbuild": "^0.28.0",
+    "typescript": "^5.5.0"
+  }
+}
