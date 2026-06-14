@@ -1,0 +1,13 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+out/
+*.vsix
+
+# IDE & OS files
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
